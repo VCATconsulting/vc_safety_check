@@ -42,6 +42,7 @@ final class PackageCollector
                 'name' => $package['name'],
                 'version' => $version,
                 'type' => $package['type'],
+                'ecosystem' => 'Packagist',
             ];
         }
 
@@ -72,6 +73,7 @@ final class PackageCollector
                 'name' => $name,
                 'version' => (string)$prettyVersion,
                 'type' => $this->guessType($name),
+                'ecosystem' => 'Packagist',
             ];
         }
         return $result;

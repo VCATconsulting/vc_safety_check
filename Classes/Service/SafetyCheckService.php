@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vcat\Vcsafetycheck\Service;
 
 use Psr\Log\LoggerInterface;
+use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Registry;
 use Vcat\Vcsafetycheck\Domain\Model\Vulnerability;
 use Vcat\Vcsafetycheck\Domain\Repository\VulnerabilityRepository;
@@ -27,6 +28,7 @@ final class SafetyCheckService
         private readonly Typo3VersionCheckService $versionCheckService,
         private readonly Registry                 $registry,
         private readonly LoggerInterface          $logger,
+        private readonly Typo3Version             $typo3Version,
     ) {}
 
     public const REGISTRY_NAMESPACE = 'vc_safety_check';
@@ -54,6 +56,14 @@ final class SafetyCheckService
         foreach ($packages as $package) {
             $packageTypes[strtolower($package['name'])] = $package['type'];
         }
+
+        // Add typo3-Git to the list, since some errors arent connected to Packagist-Packages...
+        $packages['typo3'] = [
+            'name' => 'https://github.com/typo3/typo3',
+            'version' => $this->typo3Version->getVersion(),
+            'type' => 'typo3',
+            'ecosystem' => 'GIT',
+        ];
 
         $found = 0;
         foreach ($this->vulnerabilityApiClient->queryBatch($packages) as $entry) {
