@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vcat\Vcsafetycheck\View;
 
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use Vcat\Vcsafetycheck\Domain\Model\Typo3VersionStatus;
 use Vcat\Vcsafetycheck\Domain\Model\Vulnerability;
 use Vcat\Vcsafetycheck\Domain\Repository\VulnerabilityRepository;
@@ -39,9 +40,30 @@ final class WidgetContentRenderer
                 'systemStatus' => $this->buildSystemStatus($vulnerabilities),
                 'severityCounts' => $this->buildSeverityCounts($this->repository->countBySeverity()),
                 'vulnerabilities' => $this->buildVulnerabilityRows($vulnerabilities),
+                'extensionVersion' => $this->getExtensionVersion(),
             ],
             $request
         );
+    }
+
+    /**
+     * Reads the version straight from ext_emconf.php, which exists in composer and classic mode.
+     * ExtensionManagementUtility::getExtensionVersion() is not used on purpose: in composer mode it
+     * returns "1.0.0+no-version-set" (no version in composer.json), in classic mode it appends the state.
+     */
+    private function getExtensionVersion(): string
+    {
+        $extensionKey = 'vc_safety_check';
+        $emConfFile = ExtensionManagementUtility::extPath($extensionKey) . 'ext_emconf.php';
+        if (!is_file($emConfFile)) {
+            return '';
+        }
+
+        $_EXTKEY = $extensionKey;
+        $EM_CONF = [];
+        include $emConfFile;
+
+        return (string)($EM_CONF[$extensionKey]['version'] ?? '');
     }
 
     private function formatDate(int $timestamp): string
