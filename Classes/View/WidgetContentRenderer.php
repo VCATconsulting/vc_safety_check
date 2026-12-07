@@ -47,9 +47,7 @@ final class WidgetContentRenderer
     }
 
     /**
-     * Reads the version straight from ext_emconf.php, which exists in composer and classic mode.
-     * ExtensionManagementUtility::getExtensionVersion() is not used on purpose: in composer mode it
-     * returns "1.0.0+no-version-set" (no version in composer.json), in classic mode it appends the state.
+     * Returns the current Version of this Extension
      */
     private function getExtensionVersion(): string
     {

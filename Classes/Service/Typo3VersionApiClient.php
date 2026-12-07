@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Vcat\Vcsafetycheck\Service;
 
-use Psr\Log\LoggerInterface;
-use TYPO3\CMS\Core\Http\RequestFactory;
-
 /**
  * Client for the Version API.
  *
@@ -14,14 +11,9 @@ use TYPO3\CMS\Core\Http\RequestFactory;
  * its latest release plus the end dates for active support, security
  * support and ELTS.
  **/
-final class Typo3VersionApiClient
+final class Typo3VersionApiClient extends ApiClient
 {
     private const API_URL = 'https://safetycheck-api.vcat.de/free-1.0/typo3/versions/';
-
-    public function __construct(
-        private readonly RequestFactory $requestFactory,
-        private readonly LoggerInterface $logger,
-    ) {}
 
     /**
      * @param int $majorVersion major version - for example 14
@@ -49,13 +41,7 @@ final class Typo3VersionApiClient
     private function callApi(string $endpoint): array
     {
         try {
-            $response = $this->requestFactory->request(self::API_URL . $endpoint, 'GET', [
-                'headers' => [
-                    'Accept' => 'application/json',
-                ],
-                'timeout' => 30,
-                'connect_timeout' => 5,
-            ]);
+            $response = $this->request(self::API_URL . $endpoint);
         } catch (\Throwable $e) {
             $this->logger->warning('Version API request "{endpoint}" failed: {msg}', [
                 'endpoint' => $endpoint,
