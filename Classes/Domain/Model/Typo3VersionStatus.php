@@ -52,7 +52,7 @@ final class Typo3VersionStatus
         return match ($this->state) {
             self::STATE_EOES => 'vcsafetycheck-sev-critical',
             self::STATE_EOL => 'vcsafetycheck-sev-high',
-            self::STATE_UPDATE => 'vcsafetycheck-sev-moderate',
+            self::STATE_UPDATE => 'vcsafetycheck-sev-medium',
             self::STATE_OK => 'vcsafetycheck-sev-none',
             default => 'vcsafetycheck-sev-unknown',
         };

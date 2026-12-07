@@ -75,7 +75,7 @@
                 <source>at acute risk</source>
                 <target>akut gefährdet</target>
             </trans-unit>
-            <trans-unit id="widget.status.state.moderate">
+            <trans-unit id="widget.status.state.medium">
                 <source>at risk</source>
                 <target>gefährdet</target>
             </trans-unit>
@@ -99,8 +99,8 @@
                 <source><![CDATA[<p><strong>High: High security risks with potentially serious impact.</strong></p><p>Under certain circumstances, these vulnerabilities can allow attackers to gain unauthorised access to functions, data or systems. Affected components should be updated or secured promptly.</p><p><strong>Recommendation:</strong> Review at short notice and fix as soon as possible.</p>]]></source>
                 <target><![CDATA[<p><strong>Hoch: Hohe Sicherheitsrisiken mit potenziell schwerwiegenden Auswirkungen.</strong></p><p>Diese Sicherheitslücken können unter Umständen dazu führen, dass Angreifer unbefugt auf Funktionen, Daten oder Systeme zugreifen. Betroffene Komponenten sollten zeitnah aktualisiert oder abgesichert werden.</p><p><strong>Empfehlung:</strong> Kurzfristig prüfen und möglichst zeitnah beheben.</p>]]></target>
             </trans-unit>
-            <trans-unit id="widget.severity.info.moderate">
-                <source><![CDATA[<p><strong>Moderate: Moderate security risks with limited impact.</strong></p><p>Exploitation often requires additional preconditions. These vulnerabilities should be addressed during the next maintenance.</p><p><strong>Recommendation:</strong> Schedule for the next planned update.</p>]]></source>
+            <trans-unit id="widget.severity.info.medium">
+                <source><![CDATA[<p><strong>Medium: Medium security risks with limited impact.</strong></p><p>Exploitation often requires additional preconditions. These vulnerabilities should be addressed during the next maintenance.</p><p><strong>Recommendation:</strong> Schedule for the next planned update.</p>]]></source>
                 <target><![CDATA[<p><strong>Mittel: Mittlere Sicherheitsrisiken mit eingeschränkten Auswirkungen.</strong></p><p>Für die Ausnutzung sind häufig zusätzliche Voraussetzungen erforderlich. Die Lücken sollten im Rahmen der nächsten Wartung berücksichtigt werden.</p><p><strong>Empfehlung:</strong> Bei der nächsten geplanten Aktualisierung einplanen.</p>]]></target>
             </trans-unit>
             <trans-unit id="widget.severity.info.low">
@@ -119,8 +119,8 @@
                 <source>High</source>
                 <target>Hoch</target>
             </trans-unit>
-            <trans-unit id="widget.severity.label.moderate">
-                <source>Moderate</source>
+            <trans-unit id="widget.severity.label.medium">
+                <source>Medium</source>
                 <target>Mittel</target>
             </trans-unit>
             <trans-unit id="widget.severity.label.low">

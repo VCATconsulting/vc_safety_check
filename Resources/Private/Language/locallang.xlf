@@ -57,7 +57,7 @@
             <trans-unit id="widget.status.state.high">
                 <source>at acute risk</source>
             </trans-unit>
-            <trans-unit id="widget.status.state.moderate">
+            <trans-unit id="widget.status.state.medium">
                 <source>at risk</source>
             </trans-unit>
             <trans-unit id="widget.status.state.low">
@@ -75,8 +75,8 @@
             <trans-unit id="widget.severity.info.high">
                 <source><![CDATA[<p><strong>High: High security risks with potentially serious impact.</strong></p><p>Under certain circumstances, these vulnerabilities can allow attackers to gain unauthorised access to functions, data or systems. Affected components should be updated or secured promptly.</p><p><strong>Recommendation:</strong> Review at short notice and fix as soon as possible.</p>]]></source>
             </trans-unit>
-            <trans-unit id="widget.severity.info.moderate">
-                <source><![CDATA[<p><strong>Moderate: Moderate security risks with limited impact.</strong></p><p>Exploitation often requires additional preconditions. These vulnerabilities should be addressed during the next maintenance.</p><p><strong>Recommendation:</strong> Schedule for the next planned update.</p>]]></source>
+            <trans-unit id="widget.severity.info.medium">
+                <source><![CDATA[<p><strong>Medium: Medium security risks with limited impact.</strong></p><p>Exploitation often requires additional preconditions. These vulnerabilities should be addressed during the next maintenance.</p><p><strong>Recommendation:</strong> Schedule for the next planned update.</p>]]></source>
             </trans-unit>
             <trans-unit id="widget.severity.info.low">
                 <source><![CDATA[<p><strong>Low: Low security risks with minor impact.</strong></p><p>These findings usually pose no immediate risk, but should be monitored and taken into account in future updates.</p><p><strong>Recommendation:</strong> Fix within the regular maintenance cycle.</p>]]></source>
@@ -90,8 +90,8 @@
             <trans-unit id="widget.severity.label.high">
                 <source>High</source>
             </trans-unit>
-            <trans-unit id="widget.severity.label.moderate">
-                <source>Moderate</source>
+            <trans-unit id="widget.severity.label.medium">
+                <source>Medium</source>
             </trans-unit>
             <trans-unit id="widget.severity.label.low">
                 <source>Low</source>

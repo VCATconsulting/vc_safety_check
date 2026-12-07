@@ -28,7 +28,7 @@ $paddings: (
 $severity-colors: (
     critical: rgba(123, 0, 0, 1),       // #7B0000
     high: rgba(208, 2, 27, 1),          // #D0021B
-    moderate: rgba(188, 87, 0, 1),      // #B45309
+    edium: rgba(188, 87, 0, 1),         // #B45309
     low: rgba(126, 109, 0, 1),          // #856B00
     unknown: rgba(89, 89, 89, 1),       // #595959
     none: rgba(46, 125, 50, 1),         // #2E7D32
@@ -38,7 +38,7 @@ $severity-colors: (
 $severity-color-bg-text-color: (
     critical: #fff,
     high: #fff,
-    moderate: #fff,
+    medium: #fff,
     low: #fff,
     unknown: #fff,
     none: #fff,
