@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Vcat\Vcsafetycheck\Service;
 
+use Vcat\Vcsafetycheck\Exception\RateLimitExceededException;
+
 /**
  * Client for the Version API.
  *
@@ -36,6 +38,7 @@ final class Typo3VersionApiClient extends ApiClient
 
     /**
      * @return array<string, mixed>
+     * @throws RateLimitExceededException when the API answers with HTTP 429
      * @throws \RuntimeException when the API is unreachable or returns unusable data
      */
     private function callApi(string $endpoint): array
@@ -43,6 +46,7 @@ final class Typo3VersionApiClient extends ApiClient
         try {
             $response = $this->request(self::API_URL . $endpoint);
         } catch (\Throwable $e) {
+            $this->throwIfRateLimited($e);
             $this->logger->warning('Version API request "{endpoint}" failed: {msg}', [
                 'endpoint' => $endpoint,
                 'msg' => $e->getMessage(),

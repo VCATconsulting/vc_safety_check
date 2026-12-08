@@ -8,6 +8,7 @@ use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Registry;
 use Vcat\Vcsafetycheck\Domain\Model\Typo3VersionStatus;
+use Vcat\Vcsafetycheck\Exception\RateLimitExceededException;
 
 /**
  * Compares the installed TYPO3 version with the release cycle data from the Version API
@@ -123,6 +124,13 @@ final class Typo3VersionCheckService
         try {
             $cycle = $this->apiClient->fetchTypo3Release($major);
             $newest = $this->apiClient->fetchNewestTypo3Release();
+        } catch (RateLimitExceededException $e) {
+            // An explicit run must report the rate limit like the vulnerability check does,
+            // a plain widget render falls back to the cached data instead.
+            if ($forceRefresh) {
+                throw $e;
+            }
+            return ['cycle' => $cachedCycle, 'newest' => $cachedNewest, 'fetchedAt' => $cachedAt, 'error' => $e->getMessage()];
         } catch (\Throwable $e) {
             $this->logger->warning('vc_safety_check: version check could not refresh data: {msg}', [
                 'msg' => $e->getMessage(),

@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Vcat\Vcsafetycheck\Service;
 
+use GuzzleHttp\Exception\RequestException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Core\Http\RequestFactory;
+use Vcat\Vcsafetycheck\Exception\RateLimitExceededException;
 
 /**
  * Common base for all clients talking to the safety check API.
@@ -31,6 +33,26 @@ abstract class ApiClient
             $url,
             $method,
             array_replace_recursive($this->defaultOptions(), $options)
+        );
+    }
+
+    /**
+     * Rethrows a failed request as RateLimitExceededException when the API answered with HTTP 429.
+     *
+     * @throws RateLimitExceededException
+     */
+    protected function throwIfRateLimited(\Throwable $e): void
+    {
+        if (!$e instanceof RequestException || $e->getResponse()?->getStatusCode() !== 429) {
+            return;
+        }
+        $this->logger->warning('Safety check API rate limit exceeded: {msg}', [
+            'msg' => $e->getMessage(),
+        ]);
+        throw new RateLimitExceededException(
+            'Maximum number of API calls exceeded.',
+            1706000001,
+            $e
         );
     }
 
