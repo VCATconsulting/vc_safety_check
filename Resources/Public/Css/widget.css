@@ -26,7 +26,7 @@
   color: rgb(208, 2, 27);
 }
 
-.vcsafetycheck-sev-edium {
+.vcsafetycheck-sev-medium {
   color: rgb(188, 87, 0);
 }
 
@@ -107,7 +107,7 @@
   --icon-color-primary: rgb(208, 2, 27);
   color: rgb(208, 2, 27);
 }
-.vc-icon.color-edium {
+.vc-icon.color-medium {
   --icon-color-primary: rgb(188, 87, 0);
   color: rgb(188, 87, 0);
 }
@@ -179,7 +179,7 @@
 .vcsafetycheck-badge.vcsafetycheck-sev-high {
   background-color: rgba(208, 2, 27, 0.2);
 }
-.vcsafetycheck-badge.vcsafetycheck-sev-edium {
+.vcsafetycheck-badge.vcsafetycheck-sev-medium {
   background-color: rgba(188, 87, 0, 0.2);
 }
 .vcsafetycheck-badge.vcsafetycheck-sev-low {
@@ -202,8 +202,9 @@
   background-color: rgb(208, 2, 27);
   color: #fff;
 }
-.vcsafetycheck-badge.highlight.vcsafetycheck-sev-edium {
+.vcsafetycheck-badge.highlight.vcsafetycheck-sev-medium {
   background-color: rgb(188, 87, 0);
+  color: #fff;
 }
 .vcsafetycheck-badge.highlight.vcsafetycheck-sev-low {
   background-color: rgb(126, 109, 0);
@@ -256,7 +257,7 @@
 .vcsafetycheck-summary .summary-box.vcsafetycheck-sev-high {
   background-color: rgba(208, 2, 27, 0.05);
 }
-.vcsafetycheck-summary .summary-box.vcsafetycheck-sev-edium {
+.vcsafetycheck-summary .summary-box.vcsafetycheck-sev-medium {
   background-color: rgba(188, 87, 0, 0.05);
 }
 .vcsafetycheck-summary .summary-box.vcsafetycheck-sev-low {
@@ -422,7 +423,7 @@
 [data-color-scheme=dark] .vcsafetycheck-table tr.vcsafetycheck-sev-high > td {
   background-color: rgba(208, 2, 27, 0.3);
 }
-[data-color-scheme=dark] .vcsafetycheck-table tr.vcsafetycheck-sev-edium > td {
+[data-color-scheme=dark] .vcsafetycheck-table tr.vcsafetycheck-sev-medium > td {
   background-color: rgba(188, 87, 0, 0.3);
 }
 [data-color-scheme=dark] .vcsafetycheck-table tr.vcsafetycheck-sev-low > td {
