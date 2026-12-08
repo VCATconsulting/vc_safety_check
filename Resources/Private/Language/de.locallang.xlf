@@ -51,6 +51,10 @@
                 <source>Safety check failed: %s</source>
                 <target>Sicherheitsprüfung fehlgeschlagen: %s</target>
             </trans-unit>
+            <trans-unit id="widget.error.ratelimit">
+                <source>Maximum number of API calls for the free version exceeded.</source>
+                <target>Maximale Anzahl an API-Aufrufen der Free-Version überschritten.</target>
+            </trans-unit>
             <trans-unit id="widget.meta.never">
                 <source>No check performed yet.</source>
                 <target>Noch keine Prüfung durchgeführt.</target>

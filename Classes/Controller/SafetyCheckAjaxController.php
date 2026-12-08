@@ -8,6 +8,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Core\Http\JsonResponse;
+use Vcat\Vcsafetycheck\Exception\RateLimitExceededException;
 use Vcat\Vcsafetycheck\Service\SafetyCheckService;
 use Vcat\Vcsafetycheck\View\WidgetContentRenderer;
 
@@ -28,6 +29,11 @@ final class SafetyCheckAjaxController
     {
         try {
             $result = $this->safetyCheckService->run(time());
+        } catch (RateLimitExceededException $e) {
+            return new JsonResponse([
+                'success' => false,
+                'message' => $GLOBALS['LANG']->sL('LLL:EXT:vc_safety_check/Resources/Private/Language/locallang.xlf:widget.error.ratelimit'),
+            ], 429);
         } catch (\Throwable $e) {
             $this->logger->error('vc_safety_check: manual run failed: {msg}', ['msg' => $e->getMessage()]);
             return new JsonResponse([

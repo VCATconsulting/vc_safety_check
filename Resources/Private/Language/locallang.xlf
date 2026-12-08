@@ -39,6 +39,9 @@
             <trans-unit id="widget.error.runfailed">
                 <source>Safety check failed: %s</source>
             </trans-unit>
+            <trans-unit id="widget.error.ratelimit">
+                <source>Maximum number of API calls for the free version exceeded.</source>
+            </trans-unit>
             <trans-unit id="widget.meta.never">
                 <source>No check performed yet.</source>
             </trans-unit>
