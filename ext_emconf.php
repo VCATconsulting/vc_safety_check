@@ -1,13 +1,13 @@
 <?php
 
 $EM_CONF[$_EXTKEY] = [
-    'title' => 'VC Safety Check',
+    'title' => 'TYPO3 Safety Check',
     'description' => 'Checks all installed extensions, core packages and their dependencies for known security vulnerabilities via our API, stores the results and displays them in a dashboard widget.',
     'category' => 'module',
     'author' => 'VCAT Consulting GmbH',
     'author_email' => 'team.t3@vcat.de',
     'state' => 'stable',
-    'version' => '1.0.2',
+    'version' => '1.1.0',
     'constraints' => [
         'depends' => [
             'php' => '8.1.0-8.4.99',
