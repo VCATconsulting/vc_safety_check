@@ -33,7 +33,7 @@ final class SafetyCheckAjaxController
             return new JsonResponse([
                 'success' => false,
                 'message' => $GLOBALS['LANG']->sL('LLL:EXT:vc_safety_check/Resources/Private/Language/locallang.xlf:widget.error.ratelimit'),
-            ], 429);
+            ], 200);
         } catch (\Throwable $e) {
             $this->logger->error('vc_safety_check: manual run failed: {msg}', ['msg' => $e->getMessage()]);
             return new JsonResponse([

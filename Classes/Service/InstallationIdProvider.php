@@ -10,7 +10,7 @@ use TYPO3\CMS\Core\Site\SiteFinder;
 
 /**
  * Provides an anonymous, random ID per TYPO3 installation, sent along with
- * every API call so requests can be counted per installation.
+ * every API call so requests can be counted (rate limit) per installation.
  *
  * The ID is stored in sys_registry together with a fingerprint of the
  * environment (project path, database connection, site base hosts). If an
