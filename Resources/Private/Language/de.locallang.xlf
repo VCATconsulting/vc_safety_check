@@ -11,6 +11,14 @@
                 <source>Lists known security vulnerabilities of the installed TYPO3 core packages, extensions and their dependencies. Includes a button to run a fresh scan and to notify the team by mail.</source>
                 <target>Listet bekannte Sicherheitslücken der installierten TYPO3-Core-Pakete, Extensions und deren Abhängigkeiten. Enthält Buttons zum erneuten Prüfen und zur Benachrichtigung des Teams per Mail.</target>
             </trans-unit>
+            <trans-unit id="systeminformation.title">
+                <source>Vulnerabilities</source>
+                <target>Sicherheitslücken</target>
+            </trans-unit>
+            <trans-unit id="systeminformation.message">
+                <source>There are currently %d known vulnerabilities.</source>
+                <target>Es gibt derzeit %d bekannte Sicherheitslücken.</target>
+            </trans-unit>
             <trans-unit id="widget.button.run">
                 <source>Run check now</source>
                 <target>Jetzt prüfen</target>

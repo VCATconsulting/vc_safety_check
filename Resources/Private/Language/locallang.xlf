@@ -9,6 +9,12 @@
             <trans-unit id="widget.overview.description">
                 <source>Lists known security vulnerabilities of the installed TYPO3 core packages, extensions and their dependencies. Includes a button to run a fresh scan and to notify the team by mail.</source>
             </trans-unit>
+            <trans-unit id="systeminformation.title">
+                <source>Vulnerabilities</source>
+            </trans-unit>
+            <trans-unit id="systeminformation.message">
+                <source>There are currently %d known vulnerabilities.</source>
+            </trans-unit>
             <trans-unit id="widget.button.run">
                 <source>Run check now</source>
             </trans-unit>

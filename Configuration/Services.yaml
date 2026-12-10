@@ -30,3 +30,8 @@ services:
         iconIdentifier: 'vc_safety_check-widget'
         height: 'large'
         width: 'large'
+
+  Vcat\Vcsafetycheck\EventListener\SystemInformationExtension:
+    tags:
+      - name: event.listener
+        identifier: vc_safety_check.system-information-extension
